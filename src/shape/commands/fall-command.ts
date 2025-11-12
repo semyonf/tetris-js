@@ -19,8 +19,7 @@ export default class FallCommand implements ShapeCommand {
       )
     ) {
       this.isFrozen = true;
-      // TODO: demeter's law
-      board.game.handleFrozen();
+      board.handleShapeFrozen();
     } else {
       board.activeShape = potentialShape;
     }

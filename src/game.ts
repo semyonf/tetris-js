@@ -113,8 +113,8 @@ export default class Game {
         this.drawReplay();
         const tape = this.ejectedTape;
 
-        // TODO: handle frame drops
-        if (tape.length && this._frameCount >= tape[0].frame) {
+        // Process all tape items up to current frame to handle frame drops
+        while (tape.length && this._frameCount >= tape[0].frame) {
           this.joystick.lastPressedButton = tape.shift().key;
         }
       } else {
@@ -136,17 +136,6 @@ export default class Game {
 
     this.renderer.drawScore(this.scoreManager.getScore());
     this.board.frozenBricks.forEach((brick) => this.renderer.drawBrick(brick));
-  }
-
-  public handleFrozen() {
-    this.turboMode = false;
-    this.board.frozenBricks.push(...this.board.activeShape.bricks);
-    this.board.checkForFilledRegions();
-    this.board.activeShape = this.board.spawnShape();
-
-    if (this.board.isFull()) {
-      this.restart();
-    }
   }
 
   private mainLoop() {
