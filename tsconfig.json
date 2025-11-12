@@ -1,5 +1,4 @@
 {
-  // TODO: configure
   "compilerOptions": {
     "noUnusedLocals": true,
     "sourceMap": true,

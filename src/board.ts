@@ -29,6 +29,17 @@ export default class Board {
     return this.frozenBricks.some((brick) => brick.y < 2);
   }
 
+  public handleShapeFrozen() {
+    this.game.turboMode = false;
+    this.frozenBricks.push(...this.activeShape.bricks);
+    this.checkForFilledRegions();
+    this.activeShape = this.spawnShape();
+
+    if (this.isFull()) {
+      this.game.restart();
+    }
+  }
+
   public checkForFilledRegions() {
     const rows = this.extractRows();
     let newBricks: Brick[] = [];
